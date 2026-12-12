@@ -87,29 +87,40 @@ namespace DISPLAY
 			if (!glfwInit()) return false;
 		}
 
+		glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+		glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+		glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 		glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GL_TRUE);
-		glEnable(GL_DEBUG_OUTPUT);
-		glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
 		glfwWindowHint(GLFW_RED_BITS, 8);
 		glfwWindowHint(GLFW_GREEN_BITS, 8);
 		glfwWindowHint(GLFW_BLUE_BITS, 8);
 		glfwWindowHint(GLFW_SRGB_CAPABLE, GL_TRUE);
-
+		
 		this->window = glfwCreateWindow(this->width, this->height, "Spectrawise-Engine", NULL, NULL);
-
+		
+		
 		if (this->window == nullptr)
 		{
 			printf("[ WINDOW ] : Failed to create GLFW Window! \n");
 			glfwTerminate();
 			return false;
 		}
-
+		
+		
 		glfwMakeContextCurrent(this->window);
-
+		
 		if (nullptr != this->window && WindowCount == 0)
 		{
 			GLenum res = glewInit();
-			assert(res == GLEW_OK);
+			if (GLEW_OK != res)
+			{
+				/* Problem: glewInit failed, something is seriously wrong. */
+				fprintf(stderr, "Error: %s\n", glewGetErrorString(res));
+				delete this->window;
+				return false;
+			}
+			fprintf(stdout, "Status: Using GLEW %s\n", glewGetString(GLEW_VERSION));
+			fprintf(stdout, "Status: Using OpenGL %s\n", glGetString(GL_VERSION));
 
 			const GLubyte* vendor = glGetString(GL_VENDOR);
 			const GLubyte* renderer = glGetString(GL_RENDERER);
@@ -132,7 +143,7 @@ namespace DISPLAY
 			glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, &unusedIds, true);
 
 			// setup stuff
-			//glEnable(GL_FRAMEBUFFER_SRGB);
+			glEnable(GL_FRAMEBUFFER_SRGB);
 			glEnable(GL_MULTISAMPLE);
 
 			// disable vsync
@@ -187,15 +198,6 @@ namespace DISPLAY
 
 		// increase window count and return result
 		Window::WindowCount++;
-
-		GLenum err = glewInit();
-		if (GLEW_OK != err)
-		{
-			/* Problem: glewInit failed, something is seriously wrong. */
-			fprintf(stderr, "Error: %s\n", glewGetErrorString(err));
-		}
-		fprintf(stdout, "Status: Using GLEW %s\n", glewGetString(GLEW_VERSION));
-		fprintf(stdout, "Status: Using OpenGL %s\n", glGetString(GL_VERSION));
 
 		return true;
 	}
