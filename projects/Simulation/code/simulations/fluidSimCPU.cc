@@ -48,6 +48,15 @@ void FluidSimCPU::reset()
 void FluidSimCPU::cleanup()
 {
 	// Free/Remove CPU Resources
+		glDeleteBuffers(1, &bufPositions);
+	glDeleteBuffers(1, &bufColors);
+	bufPositions = 0;
+	bufColors = 0;
+
+	Particles.clear();
+	Particles.shrink_to_fit();
+	colors.clear();
+	colors.shrink_to_fit();
 }
 
 void FluidSimCPU::render(Shader& renderShader, RenderUtils::Camera& cam)

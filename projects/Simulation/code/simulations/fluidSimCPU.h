@@ -19,8 +19,8 @@ private:
 	std::vector<int> Particles;
 	std::vector<glm::vec4> colors;
 
-	GLuint bufPositions;
-	GLuint bufColors;
+	GLuint bufPositions = 0;
+	GLuint bufColors = 0;
 
 	//Will be moved to an singleton ish - Needs to be changable from multiple places.
 	glm::vec4 Color1 = { 0.0f, 0.75f, 1.0f, 1.0f };
