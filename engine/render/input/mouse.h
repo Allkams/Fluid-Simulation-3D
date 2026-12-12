@@ -1,5 +1,4 @@
 #pragma once
-#include <config.cc>
 
 namespace InputSystem
 {
