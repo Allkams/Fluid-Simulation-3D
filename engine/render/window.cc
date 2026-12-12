@@ -68,7 +68,14 @@ namespace DISPLAY
 
 		printf("[GL %s] [%s] [%s] id=%u: %s\n", sev, src, typ, id, message);
 
-		// breakpoint goes here, see step 2
+		if (severity == GL_DEBUG_SEVERITY_HIGH)
+		{
+#if defined(_MSC_VER)
+			__debugbreak();
+#else
+			raise(SIGTRAP);   // #include <csignal>
+#endif
+		}
 	}
 	
 	int32 Window::WindowCount = 0;
@@ -144,6 +151,11 @@ namespace DISPLAY
 			glDebugMessageCallback(GLDebugCallback, NULL);
 			GLuint unusedIds;
 			glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, &unusedIds, true);
+
+			// Mute noisy ids from NVIDIA
+			GLuint noisyIds[] = { 131185, 131169, 131204, 131218 };
+			glDebugMessageControl(GL_DEBUG_SOURCE_API, GL_DEBUG_TYPE_OTHER, GL_DONT_CARE,
+                      (GLsizei)(sizeof(noisyIds) / sizeof(noisyIds[0])), noisyIds, GL_FALSE);
 
 			// setup stuff
 			glEnable(GL_FRAMEBUFFER_SRGB);

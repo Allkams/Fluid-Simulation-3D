@@ -26,6 +26,8 @@ void FluidSimGPU::initialize(int particleAmount)
 
 	numWorkGroups[0] = particleAmount / 1024;
 
+	glGenVertexArrays(1, &emptyVAO);
+
 	glGenBuffers(1, &bufPositions);
 	glGenBuffers(1, &bufColors);
 	glGenBuffers(1, &bufPredictedPos);

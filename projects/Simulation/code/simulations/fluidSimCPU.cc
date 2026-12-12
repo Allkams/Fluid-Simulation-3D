@@ -22,6 +22,8 @@ void FluidSimCPU::initialize(int particleAmount)
 		colors[i] = Color1;
 	}
 
+	glGenVertexArrays(1, &emptyVAO);
+
 	glGenBuffers(1, &bufPositions);
 	glGenBuffers(1, &bufColors);
 
