@@ -277,6 +277,7 @@ namespace Game
 	bool GameApp::Close()
 	{
 		this->window->Close();
+		delete this->window;
 		return true;
 	}
 
