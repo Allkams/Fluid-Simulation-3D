@@ -22,8 +22,8 @@ if(MSVC)
 	target_compile_options(fluidsim PRIVATE /W4)
 endif()
 
-TARGET_LINK_LIBRARIES(fluidsim core render physics misc)
-ADD_DEPENDENCIES(fluidsim core render physics misc)
+TARGET_LINK_LIBRARIES(fluidsim core render physics)
+ADD_DEPENDENCIES(fluidsim core render physics)
 
 IF(MSVC)
     set_property(TARGET fluidsim PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/bin")
