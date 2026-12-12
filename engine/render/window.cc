@@ -2,13 +2,13 @@
 // Copyright 2023 Alexander Marklund (Allkams02@gmail.com)
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of this softwareand associated
-// documentation files(the “Software”), to deal in the Software without restriction, including without limitation
+// documentation files(the ï¿½Softwareï¿½), to deal in the Software without restriction, including without limitation
 // the rights to use, copy, modify, merge, publish, distribute, sublicense, and /or sell copies of the Software,
 // and to permit persons to whom the Software is furnished to do so, subject to the following conditions :
 //
 // The above copyright noticeand this permission notice shall be included in all copies or substantial portions of the Software.
 //
-// THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+// THE SOFTWARE IS PROVIDED ï¿½AS ISï¿½, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
 // INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 // IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN 
 // AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
@@ -20,6 +20,7 @@
 #include <imgui.h>
 #include "imgui_impl_opengl3.h"
 #include "imgui_impl_glfw.h"
+#include "input/inputManager.h"
 
 namespace DISPLAY
 {
@@ -182,7 +183,7 @@ namespace DISPLAY
 
 		//glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
-		//Input::InputHandler::Create();
+		InputSystem::InputHandler::CreateHandler();
 
 		// increase window count and return result
 		Window::WindowCount++;
@@ -201,7 +202,8 @@ namespace DISPLAY
 
 	bool Window::Close()
 	{
-		if (nullptr != this->window) glfwDestroyWindow(this->window);
+		if (this->window == nullptr) return true;
+		glfwDestroyWindow(this->window);
 		this->window = nullptr;
 		Window::WindowCount--;
 		if (Window::WindowCount == 0)
@@ -226,6 +228,7 @@ namespace DISPLAY
 
 	void Window::Update()
 	{
+		InputSystem::InputHandler::BeginFrame();
 		//glfwSwapBuffers(this->window);
 		glfwPollEvents();
 	}
@@ -285,6 +288,7 @@ namespace DISPLAY
 		Window::StaticKeyPressCallback(GLFWwindow* win, int32 key, int32 scancode, int32 action, int32 mods)
 	{
 		Window* window = (Window*)glfwGetWindowUserPointer(win);
+		InputSystem::InputHandler::HandleKeyEvent(key, scancode, action, mods);
 		if (ImGui::IsAnyItemHovered())
 		{
 			ImGui_ImplGlfw_KeyCallback(win, key, scancode, action, mods);
@@ -302,8 +306,9 @@ namespace DISPLAY
 		Window::StaticMousePressCallback(GLFWwindow* win, int32 button, int32 action, int32 mods)
 	{
 		Window* window = (Window*)glfwGetWindowUserPointer(win);
-
+		
 		ImGui_ImplGlfw_MouseButtonCallback(win, button, action, mods);
+		InputSystem::InputHandler::HandleMousePressEvent(button, action, mods);
 
 		if (nullptr != window->mousePressCallback)
 			window->mousePressCallback(button, action, mods);
@@ -320,7 +325,7 @@ namespace DISPLAY
 		Window* window = (Window*)glfwGetWindowUserPointer(win);
 		if (nullptr != window->mouseMoveCallback)
 			window->mouseMoveCallback(x, y);
-		//Input::InputHandler::HandleMouseMoveEvent(x, y);
+		InputSystem::InputHandler::HandleMouseMoveEvent(x, y);
 	}
 
 	//------------------------------------------------------------------------------
@@ -367,8 +372,6 @@ namespace DISPLAY
 	void
 		Window::StaticCloseCallback(GLFWwindow* window)
 	{
-		// FIXME: should be more graceful...
-		std::exit(0);
 	}
 
 	//------------------------------------------------------------------------------

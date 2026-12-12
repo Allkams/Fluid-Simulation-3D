@@ -53,6 +53,10 @@ namespace InputSystem
 		if (action == GLFW_PRESS)
 		{
 			Key::Code code = Key::FromGLFW(key);
+			if(code >= Key::Code::NumKeyCodes)
+			{
+				return;
+			}
 			hid->keyboard.pressed[code] = true;
 			hid->keyboard.held[code] = true;
 
@@ -95,7 +99,7 @@ namespace InputSystem
 	void InputHandler::HandleMousePressEvent(int32 button, int32 action, int32 mods)
 	{
 
-		assert(button < Mouse::ButtonKeys::NumButtonKeys);
+		if(button >= Mouse::ButtonKeys::NumButtonKeys) {return;}
 
 		if (action == GLFW_PRESS)
 		{

@@ -32,6 +32,7 @@
 #include "render/shader.h"
 #include "render/computeshader.h"
 #include "render/camera.h"
+#include "render/input/inputManager.h"
 #include "physics/physicsWorld.h"
 
 #include "simulations/fluidSimBase.h"
@@ -105,7 +106,10 @@ namespace Game
 		*/
 
 		glm::vec2 winSize = window->getSize();
-		RenderUtils::Camera Cam(glm::zero<glm::vec3>());
+		RenderUtils::Camera Cam(glm::zero<glm::vec3>());\
+
+		auto* kb = InputSystem::GetDefaultKeyboard();
+		using InputSystem::Key;
     
 		nrParticles = particleAmount;
 
@@ -166,46 +170,45 @@ namespace Game
 				shouldReset = false;
 			}
 
-			if (this->window->ProcessInput(GLFW_KEY_F1))
+			if (kb->pressed[Key::Code::F1])
 			{
 				shader.ReloadShader();
 				shader.Enable();
-				shader.setMat4("transform", Cam.GetViewMatrix());
 			}
 
-			if (this->window->ProcessInput(GLFW_KEY_ESCAPE))
+			if (kb->pressed[Key::Code::Escape])
 			{
-				this->window->Close();
+				// Exit the loop so it falls into gameApp.Close() afterwards.
 				break;
 			}
 
-			if (this->window->ProcessInput(GLFW_KEY_W))
+			if (kb->held[Key::Code::W])
 			{
 				Cam.Move(RenderUtils::FORWARD, deltatime);
 			}
-			if (this->window->ProcessInput(GLFW_KEY_S))
+			if (kb->held[Key::Code::S])
 			{
 				Cam.Move(RenderUtils::BACKWARD, deltatime);
 			}
-			if (this->window->ProcessInput(GLFW_KEY_A))
+			if (kb->held[Key::Code::A])
 			{
 				Cam.Move(RenderUtils::LEFT, deltatime);
 			}
-			if (this->window->ProcessInput(GLFW_KEY_D))
+			if (kb->held[Key::Code::D])
 			{
 				Cam.Move(RenderUtils::RIGHT, deltatime);
 			}
-			if (this->window->ProcessInput(GLFW_KEY_Q))
+			if (kb->held[Key::Code::Q])
 			{
 				Cam.Move(RenderUtils::UP, deltatime);
 			}
-			if (this->window->ProcessInput(GLFW_KEY_E))
+			if (kb->held[Key::Code::E])
 			{
 				Cam.Move(RenderUtils::DOWN, deltatime);
 			}
 
 
-			if (this->window->ProcessInput(GLFW_KEY_LEFT_SHIFT))
+			if (kb->held[Key::Code::LeftShift])
 			{
 				Cam.Look(MPosX - LastX, LastY - MPosY);
 			}
@@ -215,13 +218,9 @@ namespace Game
 			Cam.setViewMatrix(false);
 			shader.setMat4("view", Cam.GetViewMatrix());
 
-			if (this->window->ProcessInput(GLFW_KEY_SPACE) && isRunning)
+			if (kb->pressed[Key::Code::Space])
 			{
-				isRunning = false;
-			}
-			else if (this->window->ProcessInput(GLFW_KEY_SPACE) && !isRunning)
-			{
-				isRunning = true;
+				isRunning = !isRunning;
 			}
 
 			if (isRunning)
