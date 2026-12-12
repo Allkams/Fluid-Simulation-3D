@@ -201,6 +201,7 @@ void FluidSimGPU::cleanup()
 	glDeleteBuffers(1, &bufDensities);
 	glDeleteBuffers(1, &bufSpatialIndices);
 	glDeleteBuffers(1, &bufSpatialOffsets);
+	glDeleteVertexArrays(1, &emptyVAO);
 }
 
 void FluidSimGPU::render(Shader& renderShader, RenderUtils::Camera& cam)
@@ -224,6 +225,7 @@ void FluidSimGPU::render(Shader& renderShader, RenderUtils::Camera& cam)
 	const int numVertsPerDrawCall = 0x44580; // has to be divisible with 6
 	int numDrawCalls = (1024 / numVertsPerDrawCall) + 1;
 	int particleOffset = 0;
+	glBindVertexArray(emptyVAO);
 	while (numVerts > 0)
 	{
 		int drawVertCount = glm::min(numVerts, numVertsPerDrawCall);
@@ -232,6 +234,7 @@ void FluidSimGPU::render(Shader& renderShader, RenderUtils::Camera& cam)
 		numVerts -= drawVertCount;
 		particleOffset += drawVertCount / 6;
 	}
+	glBindVertexArray(0);
 
 	renderShader.Disable();
 }

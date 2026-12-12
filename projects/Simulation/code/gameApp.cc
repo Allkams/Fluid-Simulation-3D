@@ -247,13 +247,11 @@ namespace Game
 			trans = glm::translate(glm::vec3(0.0f,0.0f, 0.0f)) * glm::scale(boundScale);
 			shader.setMat4("model", trans);
 			//Make a real bound instead of just a wireframe.
-			glPolygonMode(GL_FRONT, GL_LINE);
-			glPolygonMode(GL_BACK, GL_LINE);
+			glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 			Bound.bindVAO();
 			Bound.renderMesh(0);
 			Bound.unBindVAO();
-			glPolygonMode(GL_FRONT, GL_FILL);
-			glPolygonMode(GL_BACK, GL_FILL);
+			glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
 			Cam.setViewProjection();
 			auto renderEnd = std::chrono::steady_clock::now();

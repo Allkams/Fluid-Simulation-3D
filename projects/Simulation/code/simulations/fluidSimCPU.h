@@ -15,6 +15,7 @@ public:
 	FluidSimCPU();
 
 private:
+	GLuint emptyVAO = 0;
 	int nrParticles;
 	std::vector<int> Particles;
 	std::vector<glm::vec4> colors;
@@ -30,5 +31,6 @@ private:
 
 private:
 	void updateColors();
+
 
 };

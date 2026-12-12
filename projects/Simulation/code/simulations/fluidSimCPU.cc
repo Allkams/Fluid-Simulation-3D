@@ -47,8 +47,7 @@ void FluidSimCPU::reset()
 
 void FluidSimCPU::cleanup()
 {
-	// Free/Remove CPU Resources
-		glDeleteBuffers(1, &bufPositions);
+	glDeleteBuffers(1, &bufPositions);
 	glDeleteBuffers(1, &bufColors);
 	bufPositions = 0;
 	bufColors = 0;
@@ -57,6 +56,8 @@ void FluidSimCPU::cleanup()
 	Particles.shrink_to_fit();
 	colors.clear();
 	colors.shrink_to_fit();
+
+	glDeleteVertexArrays(1, &emptyVAO);
 }
 
 void FluidSimCPU::render(Shader& renderShader, RenderUtils::Camera& cam)
@@ -89,6 +90,7 @@ void FluidSimCPU::render(Shader& renderShader, RenderUtils::Camera& cam)
 	const int numVertsPerDrawCall = 0x44580; // has to be divisible with 6
 	int numDrawCalls = (1024 / numVertsPerDrawCall) + 1;
 	int particleOffset = 0;
+	glBindVertexArray(emptyVAO);
 	while (numVerts > 0)
 	{
 		int drawVertCount = glm::min(numVerts, numVertsPerDrawCall);
@@ -97,6 +99,7 @@ void FluidSimCPU::render(Shader& renderShader, RenderUtils::Camera& cam)
 		numVerts -= drawVertCount;
 		particleOffset += drawVertCount / 6;
 	}
+	glBindVertexArray(0);
 
 	renderShader.Disable();
 }

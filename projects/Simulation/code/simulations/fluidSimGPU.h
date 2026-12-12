@@ -16,6 +16,8 @@ public:
 	FluidSimGPU();
 
 private:
+	GLuint emptyVAO = 0;
+
 	int nrParticles;
 	int numWorkGroups[3] = {1,1,1};
 	std::vector<bool> Particles;
@@ -28,6 +30,7 @@ private:
 	GLuint bufDensities;
 	GLuint bufSpatialIndices;
 	GLuint bufSpatialOffsets;
+
 
 	Render::ComputeShader cParticleShader;
 	Render::ComputeShader cPredictPositionShader;
