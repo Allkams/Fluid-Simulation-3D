@@ -2,5 +2,8 @@
     "cmake.configureOnOpen": true,
     "cmake.debugConfig": {
         "cwd": "${workspaceFolder}/bin"
+    },
+    "cmake.environment": {
+        "CMAKE_CONFIG_TYPE": "Debug"
     }
 }

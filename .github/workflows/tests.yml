@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B Build
+
+      - name: Build tests
+        run: cmake --build Build --config Debug --target fluidsim_tests
+
+      - name: Run tests
+        run: ctest --test-dir Build -C Debug --output-on-failure
