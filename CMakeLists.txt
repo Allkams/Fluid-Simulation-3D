@@ -1,29 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
 project(FluidSim)
-cmake_minimum_required(VERSION 3.2)
 
-MACRO(TARGET_PCH target path)
-IF(WIN32)
-	IF(MSVC)
-		SET_TARGET_PROPERTIES(${target}
-			PROPERTIES 
-			COMPILE_FLAGS "/Yuconfig.h /Fp${CMAKE_CFG_INTDIR}/${target}.pch")
-		SET_SOURCE_FILES_PROPERTIES(${path}config.cc
-            PROPERTIES
-            COMPILE_FLAGS "/Ycconfig.h")
-	ENDIF()
-ENDIF()
-ENDMACRO(TARGET_PCH)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-if(MSVC)
-	SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /std:c++20")
-endif(MSVC)
-IF(CMAKE_COMPILER_IS_GNUCXX)
-    SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++20")
-ENDIF()
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 IF(APPLE)
-	SET(CMAKE_CXX_FLAGS "-g -std=c++20 -stdlib=libc++")
+	SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -stdlib=libc++")
 ENDIF()
-
 IF(MSVC)
     SET(OPENGL_LIBS opengl32.lib)
 ELSE()

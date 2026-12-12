@@ -28,9 +28,12 @@ SET(files_render
 	${files_render_render}
 	${files_render_input})
 	
-SET(files_pch ../config.h ../config.cc)
+SET(files_pch ../config.h)
 SOURCE_GROUP("pch" FILES ${files_pch})
 ADD_LIBRARY(render STATIC ${files_render} ${files_pch})
-TARGET_PCH(render ../)
+if(MSVC)
+	target_compile_options(render PRIVATE /W4)
+endif()
+target_precompile_headers(render PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../config.h)
 ADD_DEPENDENCIES(render exts imgui glew glfw glm_static)
 TARGET_LINK_LIBRARIES(render PUBLIC engine exts glew glfw imgui ${OPENGL_LIBS} glm_static)

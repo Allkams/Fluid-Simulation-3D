@@ -18,6 +18,9 @@ SOURCE_GROUP("fluidsim\\simulations" FILES ${files_simulation})
 SET(all_files ${files_project} ${files_simulation})
 
 ADD_EXECUTABLE(fluidsim ${all_files})
+if(MSVC)
+	target_compile_options(fluidsim PRIVATE /W4)
+endif()
 
 TARGET_LINK_LIBRARIES(fluidsim core render physics misc)
 ADD_DEPENDENCIES(fluidsim core render physics misc)
