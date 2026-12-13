@@ -20,6 +20,7 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <unordered_map>
 #include <GL/glew.h>
 #include <glm.hpp>
 
@@ -56,6 +57,8 @@ private:
 	void LoadShader(const char* vsPath, const char* fsPath);
 
 	void checkCompileErrors(GLuint shader, std::string type);
-	
 
+	GLint loc(const std::string&) const;
+
+	mutable std::unordered_map<std::string, GLint> locations;
 };

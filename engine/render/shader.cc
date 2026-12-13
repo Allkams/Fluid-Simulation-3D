@@ -85,6 +85,7 @@ void Shader::LoadShader(const char* vsPath, const char* fsPath)
 
 void Shader::ReloadShader()
 {
+	locations.clear();
 	this->Destroy();
 	this->LoadShader(this->vsPath.c_str(), this->fsPath.c_str());
 }
@@ -114,37 +115,55 @@ GLuint Shader::GetProgram()
 
 void Shader::setBool(const std::string& name, bool value) const
 {
-	glUniform1i(glGetUniformLocation(this->ID, name.c_str()), (int)value);
+	glUniform1i(loc(name), (int)value);
 }
 
 void Shader::setInt(const std::string& name, int value) const
 {
-	glUniform1i(glGetUniformLocation(ID, name.c_str()), value);
+	glUniform1i(loc(name), value);
 }
 
 void Shader::setFloat(const std::string& name, float value) const
 {
-	glUniform1f(glGetUniformLocation(this->ID, name.c_str()), value);
+	glUniform1f(loc(name), value);
 }
 
 void Shader::setVec2(const std::string& name, glm::vec2 value) const
 {
-	glUniform2f(glGetUniformLocation(this->ID, name.c_str()), value.x, value.y);
+	glUniform2f(loc(name), value.x, value.y);
 }
 
 void Shader::setVec3(const std::string& name, glm::vec3 value) const
 {
-	glUniform3fv(glGetUniformLocation(ID, name.c_str()), 1, &value[0]);
+	glUniform3fv(loc(name), 1, &value[0]);
 }
 
 void Shader::setVec4(const std::string& name, glm::vec4 value) const
 {
-	glUniform4f(glGetUniformLocation(this->ID, name.c_str()), value.x, value.y, value.z, value.w);
+	glUniform4f(loc(name), value.x, value.y, value.z, value.w);
 }
 
 void Shader::setMat4(const std::string& name, glm::mat4 value) const
 {
-	glUniformMatrix4fv(glGetUniformLocation(this->ID, name.c_str()), 1, GL_FALSE, &value[0][0]);
+	glUniformMatrix4fv(loc(name), 1, GL_FALSE, &value[0][0]);
+}
+
+GLint Shader::loc(const std::string& name) const {
+
+	auto it = locations.find(name);
+	if(it != locations.end())
+	{
+		return it->second;
+	}
+
+	GLint l = glGetUniformLocation(ID, name.c_str());
+
+	if(l == -1)
+	{
+		printf("[ Shader ] : WARNING : uniform '%s' not found in %s / %s\n", name.c_str(), vsPath.c_str(), fsPath.c_str());
+	}
+	locations[name] = l;
+	return l;
 }
 
 void Shader::checkCompileErrors(GLuint shader, std::string type)
