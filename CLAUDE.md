@@ -23,3 +23,17 @@ This is a personal LEARNING project. The owner writes the product code. Your job
 ## Style when teaching
 - Short answers. Concrete numbers. Point to file:line in this repo.
 - Cite primary sources (papers, specs, Khronos docs) over blog posts when it matters.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix (as `Status:` lines). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
