@@ -78,11 +78,16 @@ namespace DISPLAY
 		}
 	}
 	
+	static void GLFWErrorCallback(int error, const char* description)
+	{
+		fprintf(stderr, "[GLFW ERROR] code=0x%X: %s\n", error, description ? description : "(no description)");
+	}
+
 	int32 Window::WindowCount = 0;
 
 	Window::Window() : window(nullptr), width(1900), height(1060)
 	{
-		glfwInit();
+		//Empty
 	}
 
 	Window::~Window()
@@ -94,6 +99,7 @@ namespace DISPLAY
 	{
 		if (Window::WindowCount == 0)
 		{
+			glfwSetErrorCallback(GLFWErrorCallback);
 			if (!glfwInit()) return false;
 		}
 
@@ -126,7 +132,8 @@ namespace DISPLAY
 			{
 				/* Problem: glewInit failed, something is seriously wrong. */
 				fprintf(stderr, "Error: %s\n", glewGetErrorString(res));
-				delete this->window;
+				glfwDestroyWindow(this->window);
+				this->window = nullptr;
 				return false;
 			}
 			fprintf(stdout, "Status: Using GLEW %s\n", glewGetString(GLEW_VERSION));
